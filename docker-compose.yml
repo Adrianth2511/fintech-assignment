@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: arham
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: fintech
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arham -d fintech"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mock-bse:
+    build:
+      context: .
+      dockerfile: apps/mock-bse/Dockerfile
+    ports:
+      - "4001:4001"
+    environment:
+      BSE_PORT: 4001
+      BSE_DELAY_MS: 3000
+      BSE_FAILURE_RATE: 0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      DATABASE_URL: "postgresql://arham:password@postgres:5432/fintech?schema=public"
+      JWT_SECRET: "demo-secret-key-1234"
+      CORS_ORIGIN: "http://localhost:5173,http://localhost:5174,http://localhost:4173"
+      SYNC_WORKER_URL: "http://sync-worker:4002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  sync-worker:
+    build:
+      context: .
+      dockerfile: apps/sync-worker/Dockerfile
+    ports:
+      - "4002:4002"
+    environment:
+      WORKER_PORT: 4002
+      DATABASE_URL: "postgresql://arham:password@postgres:5432/fintech?schema=public"
+      BSE_URL: "http://mock-bse:4001"
+      BACKEND_URL: "http://backend:4000"
+      BSE_TIMEOUT_MS: 30000
+      SYNC_MAX_RETRIES: 3
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock-bse:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - "4173:80"
+    environment:
+      VITE_API_URL: "http://localhost:4000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,2 @@
+﻿apps/sync-worker/src/syncRunner.ts(33,10): error TS2305: Module '"@prisma/client"' has no exported member 'SyncStatus'.
+apps/sync-worker/src/syncRunner.ts(154,7): error TS2322: Type 'true' is not assignable to type 'never'.

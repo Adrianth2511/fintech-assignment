@@ -1,0 +1,160 @@
+﻿node.exe : FAIL 
+src/__tests__/api.test.ts
+At C:\Program 
+Files\nodejs\npx.ps1:29 
+char:3
++   & $NODE_EXE 
+$NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (F  
+  AIL src/__tests__/api   
+ .test.ts:String) [],     
+RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+  ΓùÅ Test suite failed 
+to run
+
+    Jest encountered an 
+unexpected token
+
+    Jest failed to parse 
+a file. This happens e.g. 
+when your code or its 
+dependencies use 
+non-standard JavaScript 
+syntax, or when Jest is 
+not configured to support 
+such syntax.
+
+    Out of the box Jest 
+supports Babel, which 
+will be used to transform 
+your files into valid JS 
+based on your Babel 
+configuration.
+
+    By default 
+"node_modules" folder is 
+ignored by transformers.
+
+    Here's what you can 
+do:
+     ΓÇó If you are 
+trying to use ECMAScript 
+Modules, see https://jestj
+s.io/docs/ecmascript-modul
+es for how to enable it.
+     ΓÇó If you are 
+trying to use TypeScript, 
+see https://jestjs.io/docs
+/getting-started#using-typ
+escript
+     ΓÇó To have some of 
+your "node_modules" files 
+transformed, you can 
+specify a custom 
+"transformIgnorePatterns" 
+in your config.
+     ΓÇó If you need a 
+custom transformation 
+specify a "transform" 
+option in your config.
+     ΓÇó If you simply 
+want to mock your non-JS 
+modules (e.g. binary 
+assets) you can stub them 
+out with the 
+"moduleNameMapper" config 
+option.
+
+    You'll find more 
+details and examples of 
+these config options in 
+the docs:
+    https://jestjs.io/docs
+/configuration
+    For information about 
+custom transformations, 
+see:
+    https://jestjs.io/docs
+/code-transformation
+
+    Details:
+
+    C:\Users\Adrian\Deskto
+p\fintech\node_modules\uui
+d\dist-node\index.js:1
+    ({"Object.<anonymous>"
+:function(module,exports,r
+equire,__dirname,__filenam
+e,jest){export { default 
+as MAX } from './max.js';
+                          
+                          
+                          
+        ^^^^^^
+
+    SyntaxError: 
+Unexpected token 'export'
+
+    [0m [90m 11 |[39m
+     [90m 12 |[39m 
+[36mimport[39m { [33mRo
+uter[39m[33m,[39m [33m
+Request[39m[33m,[39m 
+[33mResponse[39m } 
+[36mfrom[39m [32m"expre
+ss"[39m[33m;[39m
+    
+[31m[1m>[22m[39m[90m 
+13 |[39m 
+[36mimport[39m { v4 
+[36mas[39m uuid } 
+[36mfrom[39m [32m"uuid"
+[39m[33m;[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { 
+addSseClient[33m,[39m re
+moveSseClient[33m,[39m 
+getSseClientCount } 
+[36mfrom[39m [32m"../ss
+e"[39m[33m;[39m
+     [90m 15 |[39m
+     [90m 16 |[39m 
+[36mconst[39m router 
+[33m=[39m [33mRouter[3
+9m()[33m;[39m[0m
+
+      at Runtime.createScr
+iptFromCode (../../node_mo
+dules/jest-runtime/build/i
+ndex.js:1505:14)
+      at 
+Object.<anonymous> (src/ro
+utes/events.ts:13:1)
+      at 
+Object.<anonymous> 
+(src/app.ts:11:1)
+      at 
+Object.<anonymous> (src/__
+tests__/api.test.ts:66:1)
+
+Test Suites: 1 failed, 1 
+total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.671 s
+Ran all test suites.
+Force exiting Jest: Have 
+you considered using 
+`--detectOpenHandles` to 
+detect async operations 
+that kept running after 
+all tests finished?

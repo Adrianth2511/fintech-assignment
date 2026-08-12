@@ -1,0 +1,64 @@
+﻿node.exe : [31mC:\Users\A
+drian\Desktop\fintech\apps
+\mock-bse\jest.config.js:2
+[39m
+At C:\Program 
+Files\nodejs\npx.ps1:29 
+char:3
++   & $NODE_EXE 
+$NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (  
+  [31mC:\Users\A...onfi   
+ g.js:2[39m:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+[31m  "preset": 
+"ts-jest",[39m
+[31m          ^[39m
+[31m[39m
+[31mSyntaxError: 
+Unexpected token ':'[39m
+[31m    at wrapSafe (node
+:internal/modules/cjs/load
+er:1486:18)[39m
+[31m    at 
+Module._compile (node:inte
+rnal/modules/cjs/loader:15
+28:20)[39m
+[31m    at Object..js (no
+de:internal/modules/cjs/lo
+ader:1706:10)[39m
+[31m    at Module.load (n
+ode:internal/modules/cjs/l
+oader:1289:32)[39m
+[31m    at 
+Function._load (node:inter
+nal/modules/cjs/loader:110
+8:12)[39m
+[31m    at 
+TracingChannel.traceSync (
+node:diagnostics_channel:3
+22:14)[39m
+[31m    at 
+wrapModuleLoad (node:inter
+nal/modules/cjs/loader:220
+:24)[39m
+[31m    at 
+Module.require (node:inter
+nal/modules/cjs/loader:131
+1:12)[39m
+[31m    at require (node:
+internal/modules/helpers:1
+36:16)[39m
+[31m    at 
+requireOrImportModule (C:\
+Users\Adrian\Desktop\finte
+ch\node_modules\jest-util\
+build\requireOrImportModul
+e.js:44:28)[39m
